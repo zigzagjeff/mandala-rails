@@ -92,6 +92,8 @@
     A guest's mandalas and session are deleted
     <%= User::Closeable::INCINERATED_AFTER.in_days.to_i %> days after the visit
     began, unless the guest creates an account.
+    A file you upload but never save in a tile is deleted by a daily cleanup
+    once it is <%= PurgeUnattachedBlobsJob::PURGED_AFTER.in_days.to_i %> days old.
     Database backups are retained for 30 days, so deleted data leaves them
     within that time. Server logs are kept only as
     long as needed for security and troubleshooting.

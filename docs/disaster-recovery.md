@@ -16,7 +16,9 @@ How the production database is backed up off-site, and how to restore it.
 > **⚠ Never add a bucket-level expiry / lifecycle rule to `mandala-backups`.**
 > It holds live user uploads that must never expire. Litestream manages its own
 > retention via explicit deletes and needs no lifecycle rule. An expiry rule
-> intended for "backups" would silently delete user images.
+> intended for "backups" would silently delete user images. Uploads never saved
+> in a tile are purged by the app itself (`PurgeUnattachedBlobsJob`), which
+> finds them in the database and needs no rescheduling after a restore.
 
 ## How it works
 
