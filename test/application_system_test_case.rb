@@ -1,4 +1,5 @@
 require "test_helper"
+require_relative "test_helpers/chrome_reset_helper"
 
 # System tests talk to a real browser over HTTP (selenium ↔ chromedriver);
 # WebMock, enabled suite-wide for the API/webhook client tests, blocks that.
