@@ -1,12 +1,16 @@
 <%= turbo_frame_tag @tile do %>
-  <div class="mandala-tile <%= "tile-center" if @tile.center? %> tile-renaming">
+  <%= tag.div id: dom_id(@tile, :rename), class: [ "mandala-tile tile-renaming", { "tile-center": @tile.center? } ],
+        data: { turbo_permanent: true, controller: "rename",
+                action: "focusout->rename#leave click@document->rename#release keydown.esc->rename#cancel turbo:submit-start->rename#finish turbo:submit-end->rename#settle" } do %>
     <%= form_with model: [ @mandala, @tile ], class: "tile-rename-form" do |f| %>
       <%= f.text_field :title,
             placeholder: "Title",
             autofocus: true,
             maxlength: Tile::TITLE_MAX_LENGTH,
-            class: "tile-rename-input" %>
+            class: "tile-rename-input",
+            data: { rename_target: "input" } %>
     <% end %>
-    <%= link_to "✕", surface_path, class: "tile-rename-cancel", title: "Cancel" %>
-  </div>
+    <%= link_to "✕", surface_path, class: "tile-rename-cancel", title: "Cancel",
+          data: { rename_target: "cancel", action: "mousedown->rename#holdFocus:prevent click->rename#finish" } %>
+  <% end %>
 <% end %>

@@ -1,45 +1,53 @@
 <% content_for :title, "Edit: #{@tile.title}" %>
+<% turbo_exempts_page_from_cache %>
 
-<div class="tile-document-header">
-  <%= link_to "← Back", surface_path, class: "tile-document-back" %>
-  <div class="tile-document-context">
-    <span class="tile-document-mandala-title"><%= @mandala.title %></span>
-    <% unless @tile.grid.root? %>
-      <span class="tile-document-sep">›</span>
-      <span class="tile-document-grid-label"><%= @tile.grid.parent_tile&.title %></span>
+<%= tag.div data: { controller: "draft", action: "turbo:morph-element->draft#keep",
+      draft_key_value: dom_id(@tile, :draft), draft_saved_path_value: surface_path } do %>
+  <div class="tile-document-header">
+    <%= link_to "← Back", surface_path, class: "tile-document-back" %>
+    <div class="tile-document-context">
+      <span class="tile-document-mandala-title"><%= @mandala.title %></span>
+      <% unless @tile.grid.root? %>
+        <span class="tile-document-sep">›</span>
+        <span class="tile-document-grid-label"><%= @tile.grid.parent_tile&.title %></span>
+      <% end %>
+    </div>
+    <span class="tile-document-draft" role="status">
+      <span data-draft-target="notice" hidden>Not saved yet. This browser is keeping your changes.</span>
+    </span>
+  </div>
+
+  <div class="tile-document-page">
+    <%= form_with model: [@mandala, @tile], class: "tile-document-form",
+          data: { action: "input->draft#keep lexxy:change->draft#keep turbo:submit-end->draft#submitted" } do |f| %>
+      <div class="tile-document-title-wrap" data-controller="character-counter" data-character-counter-max-value="<%= Tile::TITLE_MAX_LENGTH %>">
+        <%= f.text_field :title,
+              placeholder: "Title",
+              autofocus: true,
+              maxlength: Tile::TITLE_MAX_LENGTH,
+              class: "tile-document-title",
+              data: { draft_target: "field", character_counter_target: "field", action: "input->character-counter#update" } %>
+        <span class="char-counter">
+          <span data-character-counter-target="count"><%= @tile.title&.length || 0 %></span>/<%= Tile::TITLE_MAX_LENGTH %>
+        </span>
+      </div>
+      <div class="tile-document-subtitle-wrap" data-controller="character-counter" data-character-counter-max-value="<%= Tile::SUBTITLE_MAX_LENGTH %>">
+        <%= f.text_field :subtitle,
+              placeholder: "Subtitle",
+              maxlength: Tile::SUBTITLE_MAX_LENGTH,
+              class: "tile-document-subtitle",
+              data: { draft_target: "field", character_counter_target: "field", action: "input->character-counter#update" } %>
+        <span class="char-counter">
+          <span data-character-counter-target="count"><%= @tile.subtitle&.length || 0 %></span>/<%= Tile::SUBTITLE_MAX_LENGTH %>
+        </span>
+      </div>
+      <div class="tile-document-body">
+        <%= f.lexxy_rich_text_area :body, placeholder: "Body", data: { draft_target: "field" } %>
+      </div>
+      <div class="tile-document-actions">
+        <%= f.submit "Save", class: "button" %>
+        <%= link_to "Cancel", surface_path, class: "tile-edit-cancel", data: { action: "draft#discard" } %>
+      </div>
     <% end %>
   </div>
-</div>
-
-<div class="tile-document-page">
-  <%= form_with model: [@mandala, @tile], class: "tile-document-form" do |f| %>
-    <div class="tile-document-title-wrap" data-controller="character-counter" data-character-counter-max-value="<%= Tile::TITLE_MAX_LENGTH %>">
-      <%= f.text_field :title,
-            placeholder: "Title",
-            autofocus: true,
-            maxlength: Tile::TITLE_MAX_LENGTH,
-            class: "tile-document-title",
-            data: { character_counter_target: "field", action: "input->character-counter#update" } %>
-      <span class="char-counter">
-        <span data-character-counter-target="count"><%= @tile.title&.length || 0 %></span>/<%= Tile::TITLE_MAX_LENGTH %>
-      </span>
-    </div>
-    <div class="tile-document-subtitle-wrap" data-controller="character-counter" data-character-counter-max-value="<%= Tile::SUBTITLE_MAX_LENGTH %>">
-      <%= f.text_field :subtitle,
-            placeholder: "Subtitle",
-            maxlength: Tile::SUBTITLE_MAX_LENGTH,
-            class: "tile-document-subtitle",
-            data: { character_counter_target: "field", action: "input->character-counter#update" } %>
-      <span class="char-counter">
-        <span data-character-counter-target="count"><%= @tile.subtitle&.length || 0 %></span>/<%= Tile::SUBTITLE_MAX_LENGTH %>
-      </span>
-    </div>
-    <div class="tile-document-body">
-      <%= f.lexxy_rich_text_area :body, placeholder: "Body" %>
-    </div>
-    <div class="tile-document-actions">
-      <%= f.submit "Save", class: "button" %>
-      <%= link_to "Cancel", surface_path, class: "tile-edit-cancel" %>
-    </div>
-  <% end %>
-</div>
+<% end %>
