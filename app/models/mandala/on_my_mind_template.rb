@@ -41,8 +41,8 @@ class Mandala::OnMyMindTemplate < Mandala::Template
           body: "<p>Ruby on Rails and SQLite, on one small server in Helsinki. I direct AI agents that write the code.</p>"
         },
         8 => {
-          title: "What would you change?",
-          body: %q(<p>It's not done. If your brain says "this should be like this, instead of like that," let me know: <a href="mailto:jeff@jlintelligence.net">jeff@jlintelligence.net</a></p>)
+          title: "Not done yet",
+          body: %q(<p>If your brain says "this should be like this, instead of like that," let me know: <a href="mailto:jeff@jlintelligence.net">jeff@jlintelligence.net</a></p>)
         }
       }
     },
@@ -55,7 +55,7 @@ class Mandala::OnMyMindTemplate < Mandala::Template
       body: %q(<p>Old books of the Orthodox Church, translated from the Greek, many of them in English for the first time.</p><p><a href="https://salospress.com">Visit Salos Press</a></p>)
     },
     5 => {
-      title: "AI moodboard",
+      title: "AI mood board",
       body: %q(<p>I wanted to talk to an AI about a moodboard without taking screenshots of it. This one is a single file, and the AI reads the board itself.</p><p><a href="https://github.com/zigzagjeff/AI-interactive-moodboard">Get the moodboard</a></p>)
     },
     6 => {

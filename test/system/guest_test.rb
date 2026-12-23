@@ -6,7 +6,7 @@ class GuestTest < ApplicationSystemTestCase
     find("button.home-mandala").click
 
     assert_text "You're here as a guest"
-    click_on "Open sub-grid for Mandala"
+    find("button[aria-label='Open sub-grid for Mandala']").send_keys :enter
     assert_text "The problem"
   end
 end
