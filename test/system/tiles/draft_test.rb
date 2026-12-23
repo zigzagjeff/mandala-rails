@@ -130,6 +130,8 @@ class Tiles::DraftTest < ApplicationSystemTestCase
 
   private
     def open_tile
+      assert_link "Write #{@tile.title}"
+      assert_no_selector "html[data-turbo-preview]"
       find_link("Write #{@tile.title}").send_keys :enter
       assert_selector "lexxy-editor [contenteditable]"
     end
