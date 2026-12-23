@@ -12,6 +12,7 @@ class GuestsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".app-banner", /deleted on #{guest.deletes_on.to_date.to_fs(:long)}/
     assert_select ".app-banner", count: 1
+    assert_select ".mandala-hint"
     assert_not_in_body guest.email_address
   end
 

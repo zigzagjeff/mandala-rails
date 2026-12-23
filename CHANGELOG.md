@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - `User::Incineration#run` decides under a row lock, so a guest who signs up as the job runs is spared
+- `docs/disaster-recovery.md` says to reschedule pending deletions after a restore. The queue is disposable, so a restore could otherwise keep closed accounts and guests forever
 - The privacy policy covers guest use and says when deleted data leaves the backups
 - README and AGENTS.md no longer say subtitles show on tiles or that mandalas are capped at nine
 
@@ -30,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Start Here's walkthrough still instructed the reader to click the `▶` corner button this branch deletes, so merging would have shipped onboarding copy describing a control that no longer exists. Rewritten against the three zones the partial actually renders, including why a blank tile has no ring (R6: naming a tile reveals the next affordance)
 
 ### Security
-- Direct uploads now require signing in. Rails mounts `POST /rails/active_storage/direct_uploads` outside `ApplicationController`, so `require_authentication` never covered it, and anyone holding the CSRF token from the public sign-in page could store files. `config/initializers/active_storage.rb` includes `Authentication` in that controller, as `fizzy-main` does; `request_authentication` redirects through `main_app` because the controller sits outside the app's own route helpers
+- Direct uploads now require a session. A guest's counts: open registration already lets anyone in, so a guest-only gate would stop nobody. Rails mounts `POST /rails/active_storage/direct_uploads` outside `ApplicationController`, so `require_authentication` never covered it, and anyone holding the CSRF token from the public sign-in page could store files. `config/initializers/active_storage.rb` includes `Authentication` in that controller, as `fizzy-main` does; `request_authentication` redirects through `main_app` because the controller sits outside the app's own route helpers
 - Ruby 3.3.4 → 3.3.14 for **CVE-2026-132825** (critical, remote code execution), found by Brakeman 8.1.1. `.ruby-version`, the Dockerfile and `config/deploy.yml` move together. A Mac still on 3.3.4 needs `rbenv install 3.3.14`
 - 22 gems with published advisories updated conservatively, Rails 8.1.4 → 8.1.4.1 among them. The one that mattered most here is GHSA-2gff-2mmg-m73p, IP spoofing in `RemoteIp`: every `rate_limit` in the app counts by address. `bin/bundler-audit` was failing on a clean `main`
 - Brakeman 8.0.6 → 8.1.1, because `bin/brakeman` runs with `--ensure-latest` and fails when it is behind
