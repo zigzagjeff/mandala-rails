@@ -8,6 +8,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Try it without an account.** `/` was a bare sign-in form when signed out, and a first-time visitor left there. It now says what the app is for and shows a filled-in mandala; one click on it (`POST /guest`) starts a guest session in a private copy. This reopens half of #135: the front page, not the invite gate
+- Guests (`User::Guest`) are ordinary users born closed, so the existing 14-day incineration deletes them and everything they made. Signing up **claims** the same row: the mandala stays, the deletion is called off, sessions are rotated. Guests have no "Sign out", since that would lose their only way back, and signing in to an existing account leaves the guest's mandala behind to expire
+- `require_account` sends guests from account pages to sign-up. It covers `DELETE /account_closure` in particular, which would have made a guest permanent
+- `Mandala::OnMyMindTemplate`, the sample: Jeff's own public projects, with the grid inside "Mandala" filled in to show what drilling is for. The seeding shared with Start Here moves up to `Mandala::Template`
+- Link previews: description, Open Graph tags and `public/opengraph.png`
+
+### Changed
+- `User::Incineration#run` decides under a row lock, so a guest who signs up as the job runs is spared
+- The privacy policy covers guest use and says when deleted data leaves the backups
+- README and AGENTS.md no longer say subtitles show on tiles or that mandalas are capped at nine
+
 ### Fixed
 - `db/seeds.rb` is guarded to development and test (`unless Rails.env.local?`, warn-and-no-op otherwise, per canon ruling R13). The file opens with four `destroy_all` calls and had no environment check, so `bin/rails db:seed` on the production box would have destroyed every live record — and Litestream would have replicated that destruction to the off-site copy within seconds (a replica is not a backup). Normal deploys were never at risk: `db:prepare` only seeds a *freshly created* database. The exposure was a human at a production console, and a disaster-recovery path where the volume is wiped and no Litestream replica is found. Found while resolving #115 item 4
 - The file's opening comment claimed "Seeds are idempotent — safe to re-run", which conflated *converges on the same end state* with *safe* — it converges by destroying everything first. Rewritten to say what idempotence actually buys and why the file is local-only

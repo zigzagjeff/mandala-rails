@@ -1,6 +1,12 @@
 class MandalasController < ApplicationController
+  allow_unauthenticated_access only: :index
+
   def index
-    @mandalas = Current.user.mandalas.order(created_at: :desc).includes(root_grid: :center_tile)
+    if authenticated?
+      @mandalas = Current.user.mandalas.order(created_at: :desc).includes(root_grid: :center_tile)
+    else
+      render "pages/home"
+    end
   end
 
   def new

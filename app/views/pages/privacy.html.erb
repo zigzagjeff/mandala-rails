@@ -2,7 +2,7 @@
 
 <article class="legal-page">
   <h1>Privacy Policy</h1>
-  <p>Last updated: 10 July 2026</p>
+  <p>Last updated: 23 December 2026</p>
 
   <p>
     This policy explains what personal data Mandala collects, why, and who
@@ -34,7 +34,12 @@
       summaries you write are stored so the app can show them back to you.
     </li>
     <li>
-      <strong>Session and security data.</strong> When you sign in we record
+      <strong>Guest use.</strong> You can try Mandala without an account. We
+      ask for no name, email address or password; the mandalas you write as a
+      guest are stored the same way as anyone else's.
+    </li>
+    <li>
+      <strong>Session and security data.</strong> When you sign in, or start as a guest, we record
       the session's IP address and browser user-agent, and the server keeps
       standard request logs. This lets us keep the account secure and prevent
       abuse.
@@ -77,14 +82,18 @@
   <h2>Cookies</h2>
   <p>
     Mandala sets a single, strictly necessary session cookie so you stay signed
-    in. It is not used for analytics or advertising, and no consent banner is
+    in, or keep your place as a guest. It is not used for analytics or advertising, and no consent banner is
     required for it. We use no third-party analytics or tracking cookies.
   </p>
 
   <h2>How long we keep it</h2>
   <p>
     Account data and content are kept for as long as your account exists.
-    Database backups are retained for 30 days. Server logs are kept only as
+    A guest's mandalas and session are deleted
+    <%= User::Closeable::INCINERATED_AFTER.in_days.to_i %> days after the visit
+    began, unless the guest creates an account.
+    Database backups are retained for 30 days, so deleted data leaves them
+    within that time. Server logs are kept only as
     long as needed for security and troubleshooting.
   </p>
 

@@ -1,0 +1,32 @@
+<% content_for :title, "Mandala: give your ideas a street address" %>
+
+<%= form_with url: guest_path, class: "home" do |form| %>
+  <h1>Give your ideas a street address</h1>
+  <p>
+    I'm a visual thinker, and text and mind maps never worked for me. So I built
+    Mandala: one idea in the center, room for eight around it, and each of those
+    opens into a grid of its own.
+  </p>
+
+  <div class="form-actions">
+    <%= form.submit "Try it, no account needed", class: "button" %>
+    <%= link_to "Sign in", new_session_path %>
+  </div>
+
+  <%= form.button name: nil, class: "mandala-grid home-mandala", "aria-label": "Try this mandala" do %>
+    <% Mandala::OnMyMindTemplate.tile_titles.each_with_index do |title, position| %>
+      <%= tag.span class: [ "mandala-tile", { "tile-center": position == Tile::CENTER_POSITION } ] do %>
+        <%= tag.span title, class: "tile-title" %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <p class="home-note">
+    These are my own projects. Click any square to get your own copy to edit.
+    It's private to you, and it's deleted after <%= User::Closeable::INCINERATED_AFTER.in_days.to_i %>
+    days unless you sign up. By trying it you accept the
+    <%= link_to "Terms of Service", terms_path %> and
+    <%= link_to "Privacy Policy", privacy_path %>.
+  </p>
+  <p class="home-note">Built by <%= link_to "Jeff Long", "https://jlintelligence.net" %>. <%= link_to "Read the code", "https://github.com/zigzagjeff/mandala-rails" %>.</p>
+<% end %>

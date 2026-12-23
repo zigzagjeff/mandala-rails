@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   include Closeable
+  include Guest
   include Onboarding
   include Verification
 

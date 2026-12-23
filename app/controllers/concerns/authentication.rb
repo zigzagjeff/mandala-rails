@@ -10,6 +10,10 @@ module Authentication
     def allow_unauthenticated_access(**options)
       skip_before_action :require_authentication, **options
     end
+
+    def require_account(**options)
+      before_action :request_registration_from_guest, **options
+    end
   end
 
   private
@@ -32,6 +36,12 @@ module Authentication
     def request_authentication
       session[:return_to_after_authenticating] = request.url
       redirect_to new_session_path
+    end
+
+    def request_registration_from_guest
+      if Current.user.guest?
+        redirect_to new_registration_path
+      end
     end
 
     def after_authentication_url

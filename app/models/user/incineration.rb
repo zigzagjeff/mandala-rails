@@ -4,13 +4,14 @@ class User::Incineration
   end
 
   def run
-    @user.destroy if possible?
+    @user.with_lock { @user.destroy if possible? }
   end
 
   # Re-verified at execution time, not just at scheduling: a far-future job
   # outlives its premises (canon C6.2). An account closed, reopened, then
   # closed again leaves the first job's wait stale — `due?` rejects it so the
-  # second grace period is honored rather than cut short.
+  # second grace period is honored rather than cut short. The lock reloads the
+  # user, so a guest who signs up as the job runs is spared.
   def possible?
     closed? && due?
   end
