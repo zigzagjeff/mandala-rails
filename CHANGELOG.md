@@ -17,11 +17,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - `User::Incineration#run` decides under a row lock, so a guest who signs up as the job runs is spared
+- The privacy policy says when files uploaded but never saved in a tile are deleted
 - `docs/disaster-recovery.md` says to reschedule pending deletions after a restore. The queue is disposable, so a restore could otherwise keep closed accounts and guests forever
 - The privacy policy covers guest use and says when deleted data leaves the backups
 - README and AGENTS.md no longer say subtitles show on tiles or that mandalas are capped at nine
 
 ### Fixed
+- Files uploaded in the editor but never saved in a tile are now deleted. They stayed in the bucket forever, out of reach of account deletion, because an unattached blob records no owner. `PurgeUnattachedBlobsJob` runs daily and purges those older than 14 days, going only through Active Storage records because the bucket also holds the database backups. The wait is that long because a tile left open and saved after it would lose its image
 - `db/seeds.rb` is guarded to development and test (`unless Rails.env.local?`, warn-and-no-op otherwise, per canon ruling R13). The file opens with four `destroy_all` calls and had no environment check, so `bin/rails db:seed` on the production box would have destroyed every live record — and Litestream would have replicated that destruction to the off-site copy within seconds (a replica is not a backup). Normal deploys were never at risk: `db:prepare` only seeds a *freshly created* database. The exposure was a human at a production console, and a disaster-recovery path where the volume is wiped and no Litestream replica is found. Found while resolving #115 item 4
 - The file's opening comment claimed "Seeds are idempotent — safe to re-run", which conflated *converges on the same end state* with *safe* — it converges by destroying everything first. Rewritten to say what idempotence actually buys and why the file is local-only
 - `.rubocop.yml` now excludes Rails-generated schemas and migrations (`db/*schema*.rb`, `db/migrate/**/*`), matching `fizzy-main/.rubocop.yml` and widened to the Solid schemas Rails 8 ships (canon ruling R14). `bin/check` was failing on a clean tree — 40 offenses, all of them the schema dumper's `["user_id"]` against omakase's `[ "user_id" ]` — which blocked every change in the repo from going green
