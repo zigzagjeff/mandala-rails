@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Start Here's walkthrough still instructed the reader to click the `▶` corner button this branch deletes, so merging would have shipped onboarding copy describing a control that no longer exists. Rewritten against the three zones the partial actually renders, including why a blank tile has no ring (R6: naming a tile reveals the next affordance)
 
 ### Security
+- Direct uploads now require signing in. Rails mounts `POST /rails/active_storage/direct_uploads` outside `ApplicationController`, so `require_authentication` never covered it, and anyone holding the CSRF token from the public sign-in page could store files. `config/initializers/active_storage.rb` includes `Authentication` in that controller, as `fizzy-main` does; `request_authentication` redirects through `main_app` because the controller sits outside the app's own route helpers
 - Rails 8.1.3 → 8.1.3.1 for **CVE-2026-66066** / GHSA-xr9x-r78c-5hrm — possible arbitrary file read and remote code execution in Active Storage variant processing. The advisory published 2026-08-02 and dependabot's last run was 2026-07-24, so `bin/check`'s bundler-audit stage caught it first. `Gemfile` already permitted the patch (`~> 8.1.3`); only the lock moves
 
 ### Changed
