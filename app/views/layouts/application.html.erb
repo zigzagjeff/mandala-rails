@@ -6,6 +6,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Mandala Rails">
     <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="description" content="One idea in the center, room for eight around it, and each of those opens into a grid of its own. Try it without an account.">
+    <meta property="og:title" content="Mandala: give your ideas a street address">
+    <meta property="og:description" content="One idea in the center, room for eight around it, and each of those opens into a grid of its own. Try it without an account.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= root_url %>">
+    <meta property="og:image" content="<%= root_url %>opengraph.png">
+    <meta name="twitter:card" content="summary_large_image">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
@@ -24,8 +33,11 @@
 
   <body>
     <nav class="app-nav">
-      <span class="app-nav-brand">Mandala</span>
-      <% if authenticated? %>
+      <%= link_to "Mandala", root_path, class: "app-nav-brand" %>
+      <% if authenticated? && Current.user.guest? %>
+        <span class="app-nav-user">Guest</span>
+        <%= link_to "Create an account", new_registration_path, class: "button button-small" %>
+      <% elsif authenticated? %>
         <%= link_to Current.user.email_address, account_path, class: "app-nav-user" %>
         <%= button_to "Sign out", session_path, method: :delete, class: "button button-small" %>
       <% end %>
@@ -35,14 +47,18 @@
       <%= tag.div message, class: "flash flash-#{type}" %>
     <% end %>
 
-    <% if authenticated? && Current.user.unverified? %>
+    <% if authenticated? && Current.user.guest? %>
+      <div class="app-banner">
+        You're here as a guest. Your mandalas are deleted on <%= Current.user.deletes_on.to_date.to_fs(:long) %> unless you create an account.
+      </div>
+    <% elsif authenticated? && Current.user.unverified? %>
       <div class="app-banner">
         Please verify your email address.
         <%= button_to "Resend verification", email_verifications_path, class: "button button-small" %>
       </div>
     <% end %>
 
-    <% if authenticated? && Current.user.closed? %>
+    <% if authenticated? && Current.user.closed? && !Current.user.guest? %>
       <div class="app-banner">
         Your account is scheduled for deletion on <%= Current.user.deletes_on.to_date.to_fs(:long) %>.
         <%= button_to "Cancel deletion", account_closure_path, method: :delete, class: "button button-small" %>

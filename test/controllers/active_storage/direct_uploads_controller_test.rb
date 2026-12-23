@@ -11,6 +11,14 @@ class ActiveStorage::DirectUploadsControllerTest < ActionDispatch::IntegrationTe
     assert_response :success
   end
 
+  test "create accepts a guest" do
+    post guest_path
+
+    assert_difference "ActiveStorage::Blob.count", 1 do
+      post rails_direct_uploads_path, params: { blob: blob_params }, as: :json
+    end
+  end
+
   test "create requires authentication" do
     assert_no_difference "ActiveStorage::Blob.count" do
       post rails_direct_uploads_path, params: { blob: blob_params }, as: :json

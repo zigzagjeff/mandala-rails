@@ -7,9 +7,7 @@ class RegistrationsController < ApplicationController
   end
 
   def create
-    @user = User.new(params.permit(:email_address, :password, :password_confirmation, :terms_of_service))
-
-    if @user.save
+    if register
       start_new_session_for @user
       VerificationMailer.verify_later @user
       redirect_to after_authentication_url
@@ -17,4 +15,19 @@ class RegistrationsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
+  private
+    def register
+      if authenticated? && Current.user.guest?
+        @user = Current.user
+        @user.claim registration_params
+      else
+        @user = User.new(registration_params)
+        @user.save
+      end
+    end
+
+    def registration_params
+      params.permit(:email_address, :password, :password_confirmation, :terms_of_service)
+    end
 end

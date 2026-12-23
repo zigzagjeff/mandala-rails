@@ -9,6 +9,10 @@
   </turbo-frame>
 </div>
 
+<% if Current.user.guest? %>
+  <p class="mandala-hint">Click a title to rename it. Click the space around it to write. Click the ring at the edge to open the grid inside.</p>
+<% end %>
+
 <div class="mandala-grid">
   <% @tiles.each do |tile| %>
     <turbo-frame id="tile_<%= tile.id %>">

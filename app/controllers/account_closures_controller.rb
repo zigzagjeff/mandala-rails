@@ -1,4 +1,6 @@
 class AccountClosuresController < ApplicationController
+  require_account
+
   def new
   end
 

@@ -7,7 +7,7 @@
 # The center tile (position 4) is titled "Start Here" for free by
 # Mandala#seed_root_grid, which titles the center from the mandala title; this
 # class fills only the four surrounding tiles that carry the help copy.
-class Mandala::StartHereTemplate
+class Mandala::StartHereTemplate < Mandala::Template
   TITLE = "Start Here"
 
   SURROUNDING_TILES = {
@@ -28,31 +28,4 @@ class Mandala::StartHereTemplate
       body: %q(<h3>Sidebar widgets</h3><ul><li value="1">A task editor on the left or right</li><li value="2">An AI chat on the left or right</li></ul><h3>AI</h3><ul><li value="1">This was written as an AI-first app.<ul><li value="1">The SQLite database for each mandala has an ID for each individual tile.</li><li value="2">The schema for each tile includes user facing data such as title, subtitle, and body</li><li value="3">The schema also includes an AI summary.</li><li value="4">The goal is for a background agent to interact with the user data and create a token efficient summary. </li><li value="5">Mistral will be used as the model, making this a 100% EU app. </li></ul></li><li value="2">This will allow the app to selectively load whatever depth of summaries into the context and the user to chat with the mandala.<ul><li value="1">Chat with a single page</li><li value="2">Chat with a specific grid.</li><li value="3">Chat with the entire mandala.</li></ul></li></ul>)
     }
   }.freeze
-
-  def self.seed_for(user)
-    new(user).seed
-  end
-
-  def initialize(user)
-    @user = user
-  end
-
-  # Seeding is silent by design, not by circumstance: suppression wraps the
-  # mandala's own creation too, so no event records even when a Current.user is
-  # set (a console or admin path), where otherwise the seed would attribute a
-  # mandala_created event to whoever happened to be acting.
-  def seed
-    Event.suppressing_recording do
-      @user.mandalas.create!(title: TITLE).tap do |mandala|
-        fill_surrounding_tiles mandala.root_grid
-      end
-    end
-  end
-
-  private
-    def fill_surrounding_tiles(grid)
-      SURROUNDING_TILES.each do |position, content|
-        grid.tiles.find_by!(position:).update!(content)
-      end
-    end
 end

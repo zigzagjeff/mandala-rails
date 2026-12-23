@@ -6,6 +6,28 @@ class MandalasControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
   end
 
+  test "index shows signed-out visitors the sample mandala and the way in" do
+    sign_out
+    get root_path
+
+    assert_response :success
+    assert_select "form[action=?] .mandala-tile", guest_path, count: 9
+    assert_select "meta[property='og:image'][content=?]", "http://www.example.com/opengraph.png"
+  end
+
+  test "only index is open to signed-out visitors" do
+    sign_out
+    get mandala_path(mandalas(:one))
+
+    assert_redirected_to new_session_path
+  end
+
+  test "show gives the how-to line to guests only" do
+    get mandala_path(mandalas(:one))
+
+    assert_select ".mandala-hint", count: 0
+  end
+
   test "create seeds root grid with exactly 9 tiles" do
     assert_difference "Mandala.count", 1 do
       post mandalas_path, params: { mandala: { title: "New Mandala" } }

@@ -16,7 +16,7 @@ This is not a repo where AI quietly generated everything and a human rubber-stam
 
 A web-based Mandala Chart tool. The Mandala Chart is a 9-square planning framework rooted in Miller's Law (7 ± 2). Users create mandalas, fill tiles, and drill down into sub-grids — creating a fractal structure for planning, brainstorming, or writing.
 
-Tiles are documents. Each has a `title`, `subtitle`, and `body`. The tile card surface shows title and subtitle. The body opens in a full document view with a Lexxy rich text editor. This is the product. Do not expand it into something else without an issue and a decision.
+Tiles are documents. Each has a `title`, `subtitle`, and `body`. The tile shows its title only. The subtitle and body open in a full document view with a Lexxy rich text editor. This is the product. Do not expand it into something else without an issue and a decision.
 
 For the current version and what has shipped, see [CHANGELOG.md](./CHANGELOG.md) — the source of truth. (This file used to pin a version number here; it drifted, so it now points at the changelog instead.)
 
@@ -41,7 +41,7 @@ recursion living inside `Grid`.
 
 ```
 User
-└── Mandala (max 9 per user — Miller's Law)
+└── Mandala
     └── Grid (root + one per drilled tile)
         └── Tile (9 per grid, positions 0–8)
 ```
@@ -53,10 +53,12 @@ Key files:
 | `app/models/mandala.rb` | Mandala model — belongs to user, has many grids; seeds the root center tile from its title |
 | `app/models/grid.rb` | Grid model — root? when parent_tile_id is nil |
 | `app/models/tile.rb` | Tile model — position 0–8, TITLE_MAX_LENGTH, SUBTITLE_MAX_LENGTH constants; center? vs. surrounding. Also has a JSON-serialized `metadata` column (`serialize :metadata`) that is present but currently unused by any product surface — don't repurpose it silently |
-| `app/controllers/mandalas_controller.rb` | Mandala CRUD |
+| `app/controllers/mandalas_controller.rb` | Mandala CRUD; signed out, `index` renders the front page (`pages/home`) |
+| `app/models/user/guest.rb` | Guests: users born closed, deleted after 14 days unless they sign up (`claim`) |
+| `app/models/mandala/on_my_mind_template.rb` | The sample mandala on the front page and in every guest's account. It is public copy: ask Jeff before changing the words |
 | `app/controllers/tiles_controller.rb` | Tile edit, update, drill |
 | `app/controllers/grids_controller.rb` | Grid show with breadcrumb |
-| `app/views/tiles/_tile.html.erb` | **Single source of truth for tile card markup** — use this partial everywhere |
+| `app/views/tiles/_tile.html.erb` | **Single source of truth for tile card markup** — use this partial everywhere. One exception: the front page's sample (`pages/home`) is a single button with plain spans, since the partial's links and form need a saved tile |
 | `config/routes.rb` | Nested: mandalas → grids, mandalas → tiles (with drill member route) |
 | `db/schema.rb` | Current schema — read this before writing migrations |
 

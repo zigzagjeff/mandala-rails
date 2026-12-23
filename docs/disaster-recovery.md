@@ -63,6 +63,8 @@ ssh lab 'docker run --rm -v mandala_rails_storage:/s alpine rm -f /s/production.
 bin/kamal deploy -P   # entrypoint: restore-if-db-not-exists → integrity_check → serve
 ```
 
+Then [reschedule the pending deletions](#after-any-restore-reschedule-the-pending-deletions).
+
 ### 3. Brand-new box (total loss)
 Provision the box, point `servers.web` in `config/deploy.yml` at it, then:
 
@@ -75,6 +77,19 @@ Order matters on a first-ever setup: the web container creates/restores the
 database; the Litestream accessory tolerates a not-yet-existing database file
 (it polls and begins replicating once the file appears), so booting it after
 the app is safe.
+
+Then [reschedule the pending deletions](#after-any-restore-reschedule-the-pending-deletions).
+
+### After any restore: reschedule the pending deletions
+Closed accounts and guests are deleted by a job that waits 14 days in the queue
+database, which is not backed up. The privacy policy promises that deletion, so
+after scenario 2 or 3 open `bin/kamal console` and run:
+
+```ruby
+User.where.not(closed_at: nil).find_each { |user| Users::IncinerationJob.set(wait_until: user.deletes_on).perform_later(user) }
+```
+
+Running it twice is harmless: the job checks again before it deletes anything.
 
 ## Operational notes
 

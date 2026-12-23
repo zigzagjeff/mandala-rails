@@ -1,8 +1,12 @@
 # mandala-rails
 
-A web-based Mandala Chart tool built with Ruby on Rails. Active development — not yet production-ready for general use.
+Give your ideas a street address. One idea in the center, room for eight around it, and each of those opens into a grid of its own.
 
-**Live:** [mandala.jlintelligence.net](https://mandala.jlintelligence.net)
+**Try it:** [mandala.jlintelligence.net](https://mandala.jlintelligence.net), no account needed.
+
+![The front page's sample mandala](public/opengraph.png)
+
+Built with Ruby on Rails. Active development — not yet production-ready for general use.
 
 ---
 
@@ -10,7 +14,7 @@ A web-based Mandala Chart tool built with Ruby on Rails. Active development — 
 
 The [Mandala Chart](https://en.wikipedia.org/wiki/Mandala_chart) is a 9-square planning framework rooted in Miller's Law (7 ± 2). A center tile holds the primary goal or theme. Eight surrounding tiles hold supporting themes. Each surrounding tile can drill down into its own 9-square sub-grid — creating a fractal structure that can hold an entire project, a brainstorm, or a writing workflow.
 
-This app is opinionated software. Tiles are documents — not containers, not launchers. Each tile has a `title`, `subtitle`, and `body`. The title and subtitle render on the tile card surface; the body opens in a full document view. The discipline is the point: if the meaning doesn't fit in a title and subtitle, the tile is doing too much.
+This app is opinionated software. Tiles are documents — not containers, not launchers. Each tile has a `title`, `subtitle`, and `body`. The title renders on the tile; the subtitle and body open in a full document view. The discipline is the point: if the meaning doesn't fit in a title and subtitle, the tile is doing too much.
 
 The character limits on `title` (60 chars) and `subtitle` (120 chars) are not arbitrary — they mirror Substack post and Notes card discipline. A tile is a post that hasn't been published yet.
 

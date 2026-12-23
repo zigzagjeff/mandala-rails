@@ -3,8 +3,9 @@ class User::Incineration
     @user = user
   end
 
+  # The lock reloads the user, so a guest who signs up as the job runs is spared.
   def run
-    @user.destroy if possible?
+    @user.with_lock { @user.destroy if possible? }
   end
 
   # Re-verified at execution time, not just at scheduling: a far-future job
