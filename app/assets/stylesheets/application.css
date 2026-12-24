@@ -306,10 +306,13 @@ body {
   font-weight: 400;
 }
 
-/* The clamp lives on this inner span, not on .tile-title-zone: absolute
+/* The clamp lives on this inner span, not on the link around it: absolute
  * positioning blockifies `display`, which would silently discard
- * -webkit-box and let long titles overflow un-ellipsised. */
+ * -webkit-box and let long titles overflow un-ellipsised. The width cap and
+ * the word break keep a long word off the ring on a phone. */
 .tile-title {
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.3;
@@ -523,6 +526,7 @@ body {
   .app-main { padding: var(--space-md) var(--space-sm); }
 
   :root { --tile-ring: 14px; }
+  .tile-body-zone,
   .tile-title-zone { padding: var(--space-3xs); }
 
   .tile-document-page { margin-top: var(--space-md); padding: 0 var(--space-sm) calc(4rem + var(--safe-bottom)); }

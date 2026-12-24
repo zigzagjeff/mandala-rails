@@ -19,4 +19,17 @@ class MandalasTest < ApplicationSystemTestCase
     assert_text "Mandala deleted."
     assert_not Mandala.exists?(@mandala.id)
   end
+
+  test "a long word stays inside the ring on a phone" do
+    tiles(:one).update!(title: "Internationalization")
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride",
+      width: 375, height: 812, deviceScaleFactor: 1, mobile: true)
+    visit mandala_path(mandalas(:one))
+
+    title = find(".tile-title", text: "Internationalization")
+    assert_operator title.evaluate_script("this.offsetWidth"), :<=, title.evaluate_script("this.parentElement.clientWidth")
+    assert_operator title.evaluate_script("this.scrollWidth"), :<=, title.evaluate_script("this.clientWidth")
+  ensure
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+  end
 end
