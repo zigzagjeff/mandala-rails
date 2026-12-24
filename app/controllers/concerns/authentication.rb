@@ -40,7 +40,11 @@ module Authentication
 
     # Signing in returns with a GET, which a form's own address may not answer.
     def page_to_return_to
-      request.get? ? request.url : url_from(request.referer)
+      if request.get? || request.head?
+        request.url
+      else
+        url_from(request.referer)
+      end
     end
 
     def request_registration_from_guest

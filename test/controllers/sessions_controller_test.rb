@@ -22,6 +22,13 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to mandala_path(mandalas(:one))
   end
 
+  test "a HEAD request is remembered like the GET it stands for" do
+    head mandala_path(mandalas(:one))
+    sign_in
+
+    assert_redirected_to mandala_path(mandalas(:one))
+  end
+
   test "signing in after a click on a ring goes back to the page the ring is on" do
     post mandala_tile_drill_path(mandalas(:one), tiles(:one)), headers: { "Referer" => mandala_url(mandalas(:one)) }
     assert_redirected_to new_session_path
