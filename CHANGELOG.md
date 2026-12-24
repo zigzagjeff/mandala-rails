@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README and AGENTS.md no longer say subtitles show on tiles or that mandalas are capped at nine
 
 ### Fixed
-- Signing in after a session ended while saving a tile landed on a 404. The tile's address has a page now
+- Signing in after a session ended landed on a 404 if a button had asked for it: a tile's ring, Save, Sign out (#237). It returns to the page the button was on now, so an interrupted Save comes back to the editor with the writing in it
 - **Deleting a mandala asks first.** The button carried `data-confirm`, a Rails UJS attribute Turbo ignores, so one click destroyed a mandala, and the next one then moved under the cursor. It is now `turbo_confirm` on the form
 - **Leaving a tile no longer loses unsaved writing.** Back, the browser's back button, a reload and a closed tab all dropped it without a word. The browser now keeps a draft in `localStorage` (`draft_controller.js`, after Fizzy's `local_save_controller.js`, product ruling R8) and puts it back when the tile is next opened; the header says "Not saved yet" while there is one. Saving or Cancel clears it. Only the fields that differ from the server's are kept, so an unsaved title can't bring an old body back with it. Autosave was the alternative, but every save writes to the event log agents read, and there is no undo. The privacy policy says the draft exists
 - **Renaming a tile saves when you click away.** The new name stayed on screen but was only saved by Enter. Leaving the field now saves, Escape and ✕ put the old name back, and the tile is outlined with a visible field while you edit. A live update from elsewhere no longer wipes a rename in progress

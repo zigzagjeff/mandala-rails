@@ -139,8 +139,9 @@ class Tiles::DraftTest < ApplicationSystemTestCase
     fill_in "password", with: "password"
     click_on "Sign in"
     assert_button "Sign out"
-    click_on "Continue writing"
+    assert_current_path edit_mandala_tile_path(@mandala, @tile)
     assert_text "Half a thought."
+    assert_text NOTICE
   end
 
   private
@@ -153,7 +154,7 @@ class Tiles::DraftTest < ApplicationSystemTestCase
     def read_tile
       assert_link @tile.title
       assert_no_selector "html[aria-busy]"
-      click_on @tile.title
+      click_link @tile.title
       assert_text "Already saved."
       assert_no_selector "html[aria-busy]"
     end

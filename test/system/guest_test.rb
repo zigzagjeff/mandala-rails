@@ -13,7 +13,7 @@ class GuestTest < ApplicationSystemTestCase
   test "a visitor clicks a project's name and can follow its link" do
     visit root_path
     find("button.home-mandala").click
-    click_on "Salos Press"
+    click_link "Salos Press"
 
     assert_link "Visit Salos Press", href: "https://salospress.com"
     click_on "Edit"
