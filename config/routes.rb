@@ -25,7 +25,7 @@ Rails.application.routes.draw do
 
   resources :mandalas, only: [ :index, :new, :create, :show, :edit, :update, :destroy ] do
     resources :grids, only: [ :show ]
-    resources :tiles, only: [ :edit, :update ] do
+    resources :tiles, only: [ :show, :edit, :update ] do
       # Priced bend of C2.13 (canon C0.3): a read-only GET rendering the
       # title-only rename form. The write goes through the normal #update.
       # REST-ify into a Tiles::NamesController only if a second inline editor

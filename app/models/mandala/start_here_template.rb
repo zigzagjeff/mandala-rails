@@ -17,7 +17,7 @@ class Mandala::StartHereTemplate < Mandala::Template
     },
     1 => {
       title: "How to Use It",
-      body: %q(<p>Each Mandala has a center tile for the theme and surrounding tiles for topics.</p><p>Click a tile's title to name it. Click the area around the title to open a full text editor and say more.</p><p>Once a surrounding tile has a title, a ring appears around its edge. Click the ring to open that topic as its own Mandala — the topic moves to the center, and the surrounding tiles become its sub-topics. You name and write sub-topics the same way, but they go only one level deep, so they have no ring.</p>)
+      body: %q(<p>Each Mandala has a center tile for the theme and surrounding tiles for topics.</p><p>Click “Add a tile” to name an empty tile. Once it has a name, click it to read what you wrote there, and Edit to change the name or write more.</p><p>A ring appears around the edge of a surrounding tile when you name it. Click the ring to open that topic as its own Mandala — the topic moves to the center, and the surrounding tiles become its sub-topics. You name and write sub-topics the same way, but they go only one level deep, so they have no ring.</p>)
     },
     2 => {
       title: "How you can help",

@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **A page to read a tile.** Clicking a named tile, words included, opens its title, subtitle and writing with links that work, and an Edit button (`TilesController#show`). A tile only ever opened as an editor before, where a plain click on a link does nothing, so every project link in the guest sample was dead. A tile with nothing written opens the editor. The page says so when this browser holds unsaved writing
 - **Try it without an account.** `/` was a bare sign-in form when signed out, and a first-time visitor left there. It now says what the app is for and shows a filled-in mandala; one click on it (`POST /guest`) starts a guest session in a private copy. This reopens half of #135: the front page, not the invite gate
 - Guests (`User::Guest`) are ordinary users born closed, so the existing 14-day incineration deletes them and everything they made. Signing up **claims** the same row: the mandala stays, the deletion is called off, sessions are rotated. Guests have no "Sign out", since that would lose their only way back, and signing in to an existing account leaves the guest's mandala behind to expire
 - `require_account` sends guests from account pages to sign-up. It covers `DELETE /account_closure` in particular, which would have made a guest permanent
@@ -16,6 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Link previews: description, Open Graph tags and `public/opengraph.png`
 
 ### Changed
+- A named tile has two targets instead of three: its inside opens it, its ring drills. Clicking the title no longer renames; that is behind Edit now, a price paid for one click having one meaning (product ruling R10). An unnamed tile still takes its name in place
+- The guest hint, Start Here's "How to Use It" and the sample's "Your idea" describe the new clicks. Mandalas that already exist keep their old text
 - `User::Incineration#run` decides under a row lock, so a guest who signs up as the job runs is spared
 - The privacy policy says when files uploaded but never saved in a tile are deleted
 - `docs/disaster-recovery.md` says to reschedule pending deletions after a restore. The queue is disposable, so a restore could otherwise keep closed accounts and guests forever
@@ -23,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README and AGENTS.md no longer say subtitles show on tiles or that mandalas are capped at nine
 
 ### Fixed
+- Signing in after a session ended while saving a tile landed on a 404. The tile's address has a page now
 - **Deleting a mandala asks first.** The button carried `data-confirm`, a Rails UJS attribute Turbo ignores, so one click destroyed a mandala, and the next one then moved under the cursor. It is now `turbo_confirm` on the form
 - **Leaving a tile no longer loses unsaved writing.** Back, the browser's back button, a reload and a closed tab all dropped it without a word. The browser now keeps a draft in `localStorage` (`draft_controller.js`, after Fizzy's `local_save_controller.js`, product ruling R8) and puts it back when the tile is next opened; the header says "Not saved yet" while there is one. Saving or Cancel clears it. Only the fields that differ from the server's are kept, so an unsaved title can't bring an old body back with it. Autosave was the alternative, but every save writes to the event log agents read, and there is no undo. The privacy policy says the draft exists
 - **Renaming a tile saves when you click away.** The new name stayed on screen but was only saved by Enter. Leaving the field now saves, Escape and ✕ put the old name back, and the tile is outlined with a visible field while you edit. A live update from elsewhere no longer wipes a rename in progress

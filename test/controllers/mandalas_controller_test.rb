@@ -52,13 +52,22 @@ class MandalasControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
-  test "show maps tile zones: title renames, body writes, arrow drills" do
+  test "an unnamed tile is named in place, and the space around opens the editor" do
+    mandala = @user.mandalas.create!(title: "Blank")
+    tile = mandala.root_grid.tiles.find_by(position: 0)
+
+    get mandala_path(mandala)
+    assert_select "a.tile-title-zone[href=?]", rename_mandala_tile_path(mandala, tile)
+    assert_select "a.tile-body-zone[href=?]", edit_mandala_tile_path(mandala, tile)
+  end
+
+  test "a named tile opens on any click inside its ring, and the ring drills" do
     mandala = mandalas(:one)
     tile = tiles(:one)
     get mandala_path(mandala)
     assert_response :success
-    assert_select "a.tile-title-zone[href=?]", rename_mandala_tile_path(mandala, tile)
-    assert_select "a.tile-body-zone[href=?]", edit_mandala_tile_path(mandala, tile)
+    assert_select "a.tile-body-zone[href=?] .tile-title", mandala_tile_path(mandala, tile), text: tile.title
+    assert_select "a[href=?]", rename_mandala_tile_path(mandala, tile), count: 0
     assert_select "form[action=?] button.tile-drill", mandala_tile_drill_path(mandala, tile)
   end
 

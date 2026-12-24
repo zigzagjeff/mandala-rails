@@ -4,7 +4,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
 
   setup do
-    @tile = tiles(:one)
+    @tile = grids(:one).tiles.create!(position: 0)
     sign_in_as users(:one)
     visit mandala_path(mandalas(:one))
   end
@@ -13,7 +13,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
     rename_to "By Enter"
     title_field.send_keys :enter
 
-    assert_link "Rename By Enter"
+    assert_link "By Enter"
     assert_equal "By Enter", @tile.reload.title
   end
 
@@ -21,7 +21,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
     rename_to "By clicking away"
     click_away
 
-    assert_link "Rename By clicking away"
+    assert_link "By clicking away"
     assert_equal "By clicking away", @tile.reload.title
   end
 
@@ -31,7 +31,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
 
     assert_text "New Mandala"
     click_on "Open"
-    assert_link "Rename On my way out"
+    assert_link "On my way out"
   end
 
   # A tap in phone Safari can leave the focus where it was, as a scripted click does.
@@ -39,7 +39,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
     rename_to "By tapping away"
     execute_script "arguments[0].click()", find(".mandala-show-header")
 
-    assert_link "Rename By tapping away"
+    assert_link "By tapping away"
     assert_equal "By tapping away", @tile.reload.title
   end
 
@@ -59,7 +59,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
 
   test "clicking away without typing records no change" do
     assert_no_difference -> { @tile.events.count } do
-      click_on "Rename #{@tile.title}"
+      click_on "Rename Add a tile"
       assert_field "tile[title]"
       click_away
       assert_title_kept
@@ -76,13 +76,13 @@ class Tiles::RenameTest < ApplicationSystemTestCase
       Current.set(user: users(:one)) { change_elsewhere.update!(title: "Written by an agent") }
     end
 
-    assert_link "Rename Written by an agent"
+    assert_link "Written by an agent"
     assert_field "tile[title]", with: "Still typing"
-    assert_no_link "Rename BFP Community"
-    assert_equal "BFP Community", @tile.reload.title
+    assert_no_link "Rename Add a tile"
+    assert_nil @tile.reload.title
 
     title_field.send_keys :enter
-    assert_link "Rename Still typing"
+    assert_link "Still typing"
   end
 
   private
@@ -91,7 +91,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
     end
 
     def rename_to(title)
-      click_on "Rename #{@tile.title}"
+      click_on "Rename Add a tile"
       fill_in "tile[title]", with: title
     end
 
@@ -101,7 +101,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
 
     def assert_title_kept
       assert_no_field "tile[title]"
-      assert_link "Rename #{@tile.title}"
-      assert_equal @tile.title, @tile.reload.title
+      assert_link "Rename Add a tile"
+      assert_nil @tile.reload.title
     end
 end

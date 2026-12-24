@@ -26,6 +26,14 @@ class Tile < ApplicationRecord
     child_grid.present?
   end
 
+  def written?
+    subtitle.present? || body.present?
+  end
+
+  def display_title
+    title.presence || title_placeholder
+  end
+
   def title_placeholder
     center? ? "Name the center" : "Add a tile"
   end
