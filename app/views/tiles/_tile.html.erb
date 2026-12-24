@@ -1,14 +1,19 @@
-<% tile_name = tile.title.presence || tile.title_placeholder
-   drillable = tile.drillable? %>
+<% drillable = tile.drillable? %>
 <%= tag.div class: [ "mandala-tile", { "tile-center": tile.center?, "tile-has-children": tile.has_children?, "tile-drillable": drillable } ] do %>
   <% if drillable %>
     <%= button_to "", mandala_tile_drill_path(mandala, tile),
-          class: "tile-drill", form: { data: { turbo_frame: "_top" } }, "aria-label": "Open sub-grid for #{tile_name}" %>
+          class: "tile-drill", form: { data: { turbo_frame: "_top" } }, "aria-label": "Open sub-grid for #{tile.title}" %>
   <% end %>
-  <%= link_to "", edit_mandala_tile_path(mandala, tile),
-        class: "tile-body-zone", data: { turbo_frame: "_top" }, "aria-label": "Write #{tile_name}" %>
-  <%= link_to rename_mandala_tile_path(mandala, tile),
-        class: "tile-title-zone", "aria-label": "Rename #{tile_name}" do %>
-    <%= tag.span tile_name, class: [ "tile-title", "tile-title--placeholder": tile.title.blank? ] %>
+  <% if tile.title.present? %>
+    <%= link_to mandala_tile_path(mandala, tile), class: "tile-body-zone", data: { turbo_frame: "_top" } do %>
+      <span class="tile-title"><%= tile.title %></span>
+    <% end %>
+  <% else %>
+    <%= link_to "", edit_mandala_tile_path(mandala, tile),
+          class: "tile-body-zone", data: { turbo_frame: "_top" }, "aria-label": "Write #{tile.title_placeholder}" %>
+    <%= link_to rename_mandala_tile_path(mandala, tile),
+          class: "tile-title-zone", "aria-label": "Rename #{tile.title_placeholder}" do %>
+      <span class="tile-title tile-title--placeholder"><%= tile.title_placeholder %></span>
+    <% end %>
   <% end %>
 <% end %>

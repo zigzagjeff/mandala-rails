@@ -1,0 +1,11 @@
+<div class="tile-document-header">
+  <%= link_to "← Back", surface_path, class: "tile-document-back" %>
+  <div class="tile-document-context">
+    <span class="tile-document-mandala-title"><%= tile.mandala.title %></span>
+    <% unless tile.grid.root? %>
+      <span class="tile-document-sep">›</span>
+      <span class="tile-document-grid-label"><%= tile.grid.parent_tile&.title %></span>
+    <% end %>
+  </div>
+  <div class="tile-document-draft"><%= yield %></div>
+</div>

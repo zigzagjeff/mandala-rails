@@ -229,14 +229,15 @@ body {
 .breadcrumb-sep     { color: var(--color-gray-300); }
 .breadcrumb-current { font-weight: 600; }
 
-/* ── Tile zones: centre title renames, centre area writes, ring drills ──
+/* ── Tile zones: the inside opens the tile, the ring drills ──
  *
- * Three targets stacked over one square, as siblings rather than nested
- * because an anchor cannot contain another anchor: the drill ring underneath
- * (painting order bottom-up matches DOM order), the write zone over it, the
- * title on top. The ring is the tile's own surface left showing around an
- * inset write zone, so only .tile-drillable tiles inset it — elsewhere the
- * write zone fills the square rather than matting a target that isn't there.
+ * Targets are stacked over one square as siblings, because an anchor cannot
+ * contain another anchor: the drill ring underneath (painting order bottom-up
+ * matches DOM order), the tile's link over it. An unnamed tile adds a third on
+ * top, its placeholder, which names it in place. The ring is the tile's own
+ * surface left showing around an inset link, so only .tile-drillable tiles
+ * inset it — elsewhere the link fills the square rather than matting a target
+ * that isn't there.
  */
 .mandala-tile {
   position: relative;
@@ -260,6 +261,10 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3xs) var(--space-2xs);
+  text-align: center;
   border-radius: var(--radius);
   text-decoration: none;
   color: var(--color-ink);
@@ -275,11 +280,6 @@ body {
   box-shadow: 0 0 0 1px var(--color-border);
 }
 .tile-drillable .tile-body-zone:hover { background: var(--color-canvas); }
-
-/* Keep the title inside the write zone so it never straddles the ring's edge. */
-.tile-drillable .tile-title-zone {
-  max-width: calc(100% - 2 * var(--tile-ring) - var(--space-3xs));
-}
 
 .tile-title-zone {
   position: absolute;
@@ -306,10 +306,13 @@ body {
   font-weight: 400;
 }
 
-/* The clamp lives on this inner span, not on .tile-title-zone: absolute
+/* The clamp lives on this inner span, not on the link around it: absolute
  * positioning blockifies `display`, which would silently discard
- * -webkit-box and let long titles overflow un-ellipsised. */
+ * -webkit-box and let long titles overflow un-ellipsised. The width cap and
+ * the word break keep a long word off the ring on a phone. */
 .tile-title {
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.3;
@@ -326,7 +329,7 @@ body {
   .tile-drillable .tile-body-zone { box-shadow: 0 0 0 1px var(--color-gray-400); }
 }
 
-/* ── In-place rename ── */
+/* ── In-place naming ── */
 .tile-renaming,
 .tile-renaming:hover {
   border-color: var(--color-ink);
@@ -424,6 +427,10 @@ body {
 .tile-document-sep { color: var(--color-gray-200); }
 .tile-document-grid-label { color: var(--color-gray-300); }
 
+.tile-document-title a { color: inherit; text-decoration: none; }
+.tile-document-title a:hover { text-decoration: underline; }
+.tile-document-reading { margin: 1.25rem 0; }
+
 .tile-document-draft {
   margin-left: auto;
   font-size: var(--text-xs);
@@ -519,6 +526,7 @@ body {
   .app-main { padding: var(--space-md) var(--space-sm); }
 
   :root { --tile-ring: 14px; }
+  .tile-body-zone,
   .tile-title-zone { padding: var(--space-3xs); }
 
   .tile-document-page { margin-top: var(--space-md); padding: 0 var(--space-sm) calc(4rem + var(--safe-bottom)); }

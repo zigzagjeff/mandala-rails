@@ -1,0 +1,18 @@
+<% content_for :title, @tile.display_title %>
+
+<%= render "tiles/header", tile: @tile do %>
+  <%= tag.span hidden: true, data: { controller: "draft-notice", draft_notice_key_value: dom_id(@tile, :draft) } do %>
+    You have unsaved writing here. <%= link_to "Continue writing", edit_mandala_tile_path(@mandala, @tile) %>
+  <% end %>
+<% end %>
+
+<article class="tile-document-page">
+  <h1 class="tile-document-title"><%= link_to @tile.display_title, edit_mandala_tile_path(@mandala, @tile) %></h1>
+  <% if @tile.subtitle.present? %>
+    <p class="tile-document-subtitle"><%= @tile.subtitle %></p>
+  <% end %>
+  <div class="tile-document-reading"><%= @tile.body %></div>
+  <div class="tile-document-actions">
+    <%= link_to "Edit", edit_mandala_tile_path(@mandala, @tile), class: "button" %>
+  </div>
+</article>

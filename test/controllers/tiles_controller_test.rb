@@ -8,6 +8,39 @@ class TilesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@user)
   end
 
+  # --- show ---
+
+  test "show reads the tile, with its links working" do
+    @tile.update!(subtitle: "Since 2020", body: %(<p>Old books. <a href="https://salospress.com">Visit</a></p>))
+
+    get mandala_tile_path(@mandala, @tile)
+    assert_response :success
+    assert_select "h1", text: @tile.title
+    assert_select "p", text: "Since 2020"
+    assert_select ".lexxy-content a[href='https://salospress.com']", text: "Visit"
+    assert_select "a[href=?]", edit_mandala_tile_path(@mandala, @tile), text: "Edit"
+    assert_select "a[href=?]", mandala_path(@mandala), text: "← Back"
+    assert_select "lexxy-editor", count: 0
+  end
+
+  test "show goes back to the sub-grid a tile sits in" do
+    child_grid = @tile.drill
+    child_grid.center_tile.update!(body: "<p>Inside.</p>")
+
+    get mandala_tile_path(@mandala, child_grid.center_tile)
+    assert_select "a[href=?]", mandala_grid_path(@mandala, child_grid), text: "← Back"
+  end
+
+  test "show opens the editor when nothing is written yet" do
+    get mandala_tile_path(@mandala, @tile)
+    assert_redirected_to edit_mandala_tile_path(@mandala, @tile)
+  end
+
+  test "show cannot read another user's tile" do
+    get mandala_tile_path(mandalas(:two), tiles(:two))
+    assert_response :not_found
+  end
+
   # --- rename ---
 
   test "rename renders an in-place title form inside the tile frame" do

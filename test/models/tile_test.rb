@@ -144,6 +144,19 @@ class TileTest < ActiveSupport::TestCase
     assert_equal 2, grandchild.depth
   end
 
+  # --- written? ---
+
+  test "written? is true once there is a subtitle or a body" do
+    tile = tiles(:one)
+    assert_not tile.written?
+
+    tile.update!(subtitle: "Since 2020")
+    assert tile.written?
+
+    tile.update!(subtitle: "", body: "<p>Old books.</p>")
+    assert tile.written?
+  end
+
   # --- heading_level ---
 
   test "heading_level is 1 for the root center tile" do

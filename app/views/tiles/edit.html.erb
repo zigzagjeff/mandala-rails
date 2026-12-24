@@ -3,19 +3,11 @@
 
 <%= tag.div data: { controller: "draft", action: "turbo:morph-element->draft#keep",
       draft_key_value: dom_id(@tile, :draft), draft_saved_path_value: surface_path } do %>
-  <div class="tile-document-header">
-    <%= link_to "← Back", surface_path, class: "tile-document-back" %>
-    <div class="tile-document-context">
-      <span class="tile-document-mandala-title"><%= @mandala.title %></span>
-      <% unless @tile.grid.root? %>
-        <span class="tile-document-sep">›</span>
-        <span class="tile-document-grid-label"><%= @tile.grid.parent_tile&.title %></span>
-      <% end %>
-    </div>
-    <span class="tile-document-draft" role="status">
+  <%= render "tiles/header", tile: @tile do %>
+    <span role="status">
       <span data-draft-target="notice" hidden>Not saved yet. This browser is keeping your changes.</span>
     </span>
-  </div>
+  <% end %>
 
   <div class="tile-document-page">
     <%= form_with model: [@mandala, @tile], class: "tile-document-form",

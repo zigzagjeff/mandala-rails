@@ -16,7 +16,7 @@ This is not a repo where AI quietly generated everything and a human rubber-stam
 
 A web-based Mandala Chart tool. The Mandala Chart is a 9-square planning framework rooted in Miller's Law (7 ± 2). Users create mandalas, fill tiles, and drill down into sub-grids — creating a fractal structure for planning, brainstorming, or writing.
 
-Tiles are documents. Each has a `title`, `subtitle`, and `body`. The tile shows its title only. The subtitle and body open in a full document view with a Lexxy rich text editor. This is the product. Do not expand it into something else without an issue and a decision.
+Tiles are documents. Each has a `title`, `subtitle`, and `body`. The tile shows its title only. Clicking a named tile opens a page to read it, and Edit on that page opens the full document view with a Lexxy rich text editor. This is the product. Do not expand it into something else without an issue and a decision.
 
 For the current version and what has shipped, see [CHANGELOG.md](./CHANGELOG.md) — the source of truth. (This file used to pin a version number here; it drifted, so it now points at the changelog instead.)
 
@@ -56,7 +56,7 @@ Key files:
 | `app/controllers/mandalas_controller.rb` | Mandala CRUD; signed out, `index` renders the front page (`pages/home`) |
 | `app/models/user/guest.rb` | Guests: users born closed, deleted after 14 days unless they sign up (`claim`) |
 | `app/models/mandala/on_my_mind_template.rb` | The sample mandala on the front page and in every guest's account. It is public copy: ask Jeff before changing the words |
-| `app/controllers/tiles_controller.rb` | Tile edit, update, drill |
+| `app/controllers/tiles_controller.rb` | Tile show (the reading page), edit, update, and `rename` (in-place naming, linked from unnamed tiles only) |
 | `app/controllers/grids_controller.rb` | Grid show with breadcrumb |
 | `app/views/tiles/_tile.html.erb` | **Single source of truth for tile card markup** — use this partial everywhere. One exception: the front page's sample (`pages/home`) is a single button with plain spans, since the partial's links and form need a saved tile |
 | `config/routes.rb` | Nested: mandalas → grids, mandalas → tiles (with drill member route) |

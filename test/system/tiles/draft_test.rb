@@ -30,8 +30,10 @@ class Tiles::DraftTest < ApplicationSystemTestCase
   test "writing survives the browser's back button" do
     write "Half a thought."
     go_back
+    click_on "Continue writing"
 
-    assert_writing_kept
+    assert_text "Half a thought."
+    assert_text NOTICE
   end
 
   test "writing survives closing the tab" do
@@ -52,7 +54,7 @@ class Tiles::DraftTest < ApplicationSystemTestCase
 
     assert_text "Half a thought."
     click_on "Save"
-    assert_link "Write #{@tile.title}"
+    assert_link @tile.title
     assert_equal "Already saved. Half a thought.", @tile.reload.body.to_plain_text
   end
 
@@ -85,6 +87,19 @@ class Tiles::DraftTest < ApplicationSystemTestCase
 
     assert_field "tile[title]", with: "Half a title"
     assert_text "12/60"
+  end
+
+  test "the reading page says when this browser holds unsaved writing" do
+    write "Half a thought."
+    click_on "← Back"
+    read_tile
+    assert_no_text "Half a thought."
+    click_on "Continue writing"
+    assert_text "Half a thought."
+
+    click_on "Cancel"
+    read_tile
+    assert_no_text "Continue writing"
   end
 
   test "Cancel throws the writing away" do
@@ -124,16 +139,23 @@ class Tiles::DraftTest < ApplicationSystemTestCase
     fill_in "password", with: "password"
     click_on "Sign in"
     assert_button "Sign out"
-    visit mandala_path(@mandala)
-    assert_writing_kept
+    click_on "Continue writing"
+    assert_text "Half a thought."
   end
 
   private
     def open_tile
-      assert_link "Write #{@tile.title}"
-      assert_no_selector "html[aria-busy]"
-      find_link("Write #{@tile.title}").send_keys :enter
+      read_tile
+      click_on "Edit"
       assert_selector "lexxy-editor [contenteditable]"
+    end
+
+    def read_tile
+      assert_link @tile.title
+      assert_no_selector "html[aria-busy]"
+      click_on @tile.title
+      assert_text "Already saved."
+      assert_no_selector "html[aria-busy]"
     end
 
     def write(text)

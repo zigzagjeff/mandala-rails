@@ -4,6 +4,10 @@ class TilesController < ApplicationController
 
   helper_method :surface_path
 
+  def show
+    redirect_to edit_mandala_tile_path(@mandala, @tile) unless @tile.written?
+  end
+
   def edit
   end
 

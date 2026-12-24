@@ -68,7 +68,7 @@ class Mandala::OnMyMindTemplate < Mandala::Template
     },
     8 => {
       title: "Your idea",
-      body: "<p>This square is yours. Rename it, write in it, then open it up.</p>"
+      body: "<p>This square is yours. Click Edit to rename it and write in it. Then go back and click its ring to open it up.</p>"
     }
   }.freeze
 
