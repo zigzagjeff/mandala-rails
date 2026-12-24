@@ -78,6 +78,7 @@ class Tiles::RenameTest < ApplicationSystemTestCase
 
     assert_link "Rename Written by an agent"
     assert_field "tile[title]", with: "Still typing"
+    assert_no_link "Rename BFP Community"
     assert_equal "BFP Community", @tile.reload.title
 
     title_field.send_keys :enter

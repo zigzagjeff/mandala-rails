@@ -36,7 +36,13 @@ export default class extends Controller {
   }
 
   // Safari doesn't focus a clicked link, so the field would seem to have been left.
-  holdFocus() {
+  holdFocus(event) {
+    event.preventDefault()
+  }
+
+  // A live refresh would swap the field for the tile it replaced.
+  refuseMorph(event) {
+    event.preventDefault()
   }
 
   // Private
