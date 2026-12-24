@@ -34,8 +34,13 @@ module Authentication
     end
 
     def request_authentication
-      session[:return_to_after_authenticating] = request.url
+      session[:return_to_after_authenticating] = page_to_return_to
       redirect_to main_app.new_session_path
+    end
+
+    # Signing in returns with a GET, which a form's own address may not answer.
+    def page_to_return_to
+      request.get? ? request.url : url_from(request.referer)
     end
 
     def request_registration_from_guest
