@@ -39,7 +39,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "signing in after signing out of an ended session goes home" do
+  test "signing in with no page to go back to goes home" do
     delete session_path
     sign_in
 

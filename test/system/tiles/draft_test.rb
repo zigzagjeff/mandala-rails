@@ -154,7 +154,7 @@ class Tiles::DraftTest < ApplicationSystemTestCase
     def read_tile
       assert_link @tile.title
       assert_no_selector "html[aria-busy]"
-      click_on @tile.title
+      click_link @tile.title
       assert_text "Already saved."
       assert_no_selector "html[aria-busy]"
     end
