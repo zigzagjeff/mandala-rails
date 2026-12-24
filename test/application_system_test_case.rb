@@ -12,6 +12,9 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   # round-trips room before Capybara gives up on a selector.
   Capybara.default_max_wait_time = 5
 
+  # A tile's zones carry no text of their own; they are named by aria-label.
+  Capybara.enable_aria_label = true
+
   private
     def sign_in_as(user)
       visit new_session_path

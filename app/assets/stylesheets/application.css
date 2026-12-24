@@ -327,6 +327,10 @@ body {
 }
 
 /* ── In-place rename ── */
+.tile-renaming,
+.tile-renaming:hover {
+  border-color: var(--color-ink);
+}
 .tile-renaming {
   align-items: center;
   justify-content: center;
@@ -337,23 +341,24 @@ body {
 
 .tile-rename-input {
   width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
-  padding: 0;
+  padding: var(--space-3xs);
 }
 
 .tile-rename-cancel {
   position: absolute;
-  top: 5px;
-  right: 8px;
-  font-size: var(--text-2xs);
-  color: var(--color-gray-200);
+  top: 0;
+  right: 0;
+  padding: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-gray-600);
   text-decoration: none;
   line-height: 1;
 }
@@ -418,6 +423,12 @@ body {
 .tile-document-mandala-title { font-weight: 500; }
 .tile-document-sep { color: var(--color-gray-200); }
 .tile-document-grid-label { color: var(--color-gray-300); }
+
+.tile-document-draft {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+}
 
 .tile-document-page {
   max-width: 680px;

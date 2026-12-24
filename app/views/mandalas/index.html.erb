@@ -20,7 +20,7 @@
         <div class="mandala-card-actions">
           <%= link_to "Open", mandala_path(mandala), class: "button" %>
           <%= button_to "Delete", mandala_path(mandala), method: :delete,
-                data: { confirm: "Delete #{mandala.title}?" },
+                form: { data: { turbo_confirm: "Delete “#{mandala.title}” and everything in it? This can't be undone." } },
                 class: "button button-danger" %>
         </div>
       </div>
