@@ -130,7 +130,7 @@ accessories:
   # replicator writing the same replica. Mounts the same storage volume the web
   # container writes to; the web container only restores-on-boot, never replicates.
   litestream:
-    image: litestream/litestream:0.5.14
+    image: litestream/litestream:0.5.21
     host: 62.238.103.228
     options:
       memory: 128m
